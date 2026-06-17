@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/css/page_admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
+  <title>Administration - Elytech</title>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="admin-header">
+    <a href="/page_accueil.html" class="admin-logo">
+      Elytech <span>Administration</span>
+    </a>
+    <div class="admin-user-info">
+      <span>Connecté : <strong id="admin-email">...</strong></span>
+      <button class="btn-logout" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i> Déconnexion
+      </button>
+    </div>
+  </header>
+
+  <!-- Tabs navigation -->
+  <nav class="admin-nav">
+    <button class="admin-nav-tab active" onclick="showSection('dashboard', this)">
+      <i class="fa-solid fa-gauge-high"></i> Dashboard
+    </button>
+    <button class="admin-nav-tab" onclick="showSection('utilisateurs', this)">
+      <i class="fa-solid fa-users"></i> Utilisateurs
+    </button>
+    <button class="admin-nav-tab" onclick="showSection('produits', this)">
+      <i class="fa-solid fa-box"></i> Produits
+    </button>
+  </nav>
+
+  <!-- Content -->
+  <main class="admin-content">
+
+    <!-- Dashboard -->
+    <section class="admin-section active" id="section-dashboard">
+      <h1 class="section-title">Tableau de bord</h1>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon users"><i class="fa-solid fa-users"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-utilisateurs">–</h3>
+            <p>Utilisateurs</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon products"><i class="fa-solid fa-box"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-produits">–</h3>
+            <p>Produits</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orders"><i class="fa-solid fa-cart-shopping"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-commandes">–</h3>
+            <p>Commandes</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <h2>Actions rapides</h2>
+        <div class="quick-actions-row">
+          <button class="btn-add" onclick="navTo('utilisateurs'); openModalUser()">
+            <i class="fa-solid fa-user-plus"></i> Ajouter un utilisateur
+          </button>
+          <button class="btn-add" onclick="navTo('produits'); openModalProduit()">
+            <i class="fa-solid fa-plus"></i> Ajouter un produit
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Utilisateurs -->
+    <section class="admin-section" id="section-utilisateurs">
+      <h1 class="section-title">Gestion des utilisateurs</h1>
+
+      <div class="table-header">
+        <h2>Liste des comptes</h2>
+        <button class="btn-add" onclick="openModalUser()">
+          <i class="fa-solid fa-user-plus"></i> Ajouter
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nom complet</th>
+              <th>Email</th>
+              <th>Rôle</th>
+              <th>Inscrit le</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-utilisateurs">
+            <tr><td colspan="6" class="no-data">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Produits -->
+    <section class="admin-section" id="section-produits">
+      <h1 class="section-title">Gestion des produits</h1>
+
+      <div class="table-header">
+        <h2>Catalogue</h2>
+        <button class="btn-add" onclick="openModalProduit()">
+          <i class="fa-solid fa-plus"></i> Ajouter
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nom du produit</th>
+              <th>Catégorie</th>
+              <th>Prix</th>
+              <th>Stock</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-produits">
+            <tr><td colspan="6" class="no-data">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Modal Utilisateur ===== -->
+  <div class="modal-overlay" id="modal-user-overlay" onclick="closeModal('modal-user-overlay')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="modal-user-title">Ajouter un utilisateur</h3>
+        <button class="modal-close" onclick="closeModal('modal-user-overlay')">&times;</button>
+      </div>
+      <form class="modal-form" id="form-user" onsubmit="saveUser(event)">
+        <div class="modal-body">
+          <div class="modal-error" id="error-user"></div>
+          <input type="hidden" id="user-id">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Prénom</label>
+              <input type="text" id="user-prenom" placeholder="Prénom">
+            </div>
+            <div class="form-group">
+              <label>Nom</label>
+              <input type="text" id="user-nom" placeholder="Nom">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" id="user-email" placeholder="email@exemple.com" required>
+          </div>
+          <div class="form-group">
+            <label id="mdp-label">Mot de passe *</label>
+            <input type="password" id="user-mdp" placeholder="Mot de passe" autocomplete="new-password">
+            <p style="font-size:0.76rem;color:#aaa;margin:4px 0 0">Minimum 6 caractères</p>
+          </div>
+          <div class="form-group">
+            <label>Rôle</label>
+            <select id="user-role">
+              <option value="user">Utilisateur</option>
+              <option value="admin">Administrateur</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" onclick="closeModal('modal-user-overlay')">Annuler</button>
+          <button type="submit" class="btn-save">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Modal Produit ===== -->
+  <div class="modal-overlay" id="modal-produit-overlay" onclick="closeModal('modal-produit-overlay')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="modal-produit-title">Ajouter un produit</h3>
+        <button class="modal-close" onclick="closeModal('modal-produit-overlay')">&times;</button>
+      </div>
+      <form class="modal-form" id="form-produit" onsubmit="saveProduit(event)">
+        <div class="modal-body">
+          <div class="modal-error" id="error-produit"></div>
+          <input type="hidden" id="produit-id">
+
+          <div class="form-group">
+            <label>Nom du produit *</label>
+            <input type="text" id="produit-nom" placeholder="Ex : PC Gamer RTX 4090" required>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="produit-description" placeholder="Caractéristiques, détails..."></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Prix (€) *</label>
+              <input type="number" id="produit-prix" placeholder="0.00" step="0.01" min="0" required>
+            </div>
+            <div class="form-group">
+              <label>Stock</label>
+              <input type="number" id="produit-stock" placeholder="0" min="0" value="0">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Catégorie</label>
+            <select id="produit-categorie">
+              <option value="">-- Sélectionner --</option>
+              <option value="Ordinateurs fixes">Ordinateurs fixes</option>
+              <option value="Ordinateurs portables">Ordinateurs portables</option>
+              <option value="Tablettes">Tablettes</option>
+              <option value="Composants">Composants</option>
+              <option value="Périphériques">Périphériques</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>URL de l'image</label>
+            <input type="text" id="produit-image" placeholder="/images/produit.jpg">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" onclick="closeModal('modal-produit-overlay')">Annuler</button>
+          <button type="submit" class="btn-save">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ===== AUTH GUARD =====
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const res = await fetch('/api/auth/moi');
+        if (!res.ok) throw new Error();
+        const user = await res.json();
+        if (user.role !== 'admin') throw new Error();
+        document.getElementById('admin-email').textContent = user.email;
+        loadStats();
+        loadUtilisateurs();
+        loadProduits();
+      } catch {
+        window.location.href = '/page_connexion.html?redirect=page_admin.html';
+      }
+    });
+
+    // ===== NAVIGATION =====
+    function showSection(name, btn) {
+      document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.admin-nav-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('section-' + name).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function navTo(name) {
+      const tab = Array.from(document.querySelectorAll('.admin-nav-tab'))
+        .find(t => t.textContent.trim().toLowerCase().includes(name.slice(0, 5)));
+      showSection(name, tab);
+    }
+
+    // ===== LOGOUT =====
+    async function logout() {
+      await fetch('/api/auth/deconnexion', { method: 'POST' });
+      window.location.href = '/page_connexion.html';
+    }
+
+    // ===== STATS =====
+    async function loadStats() {
+      try {
+        const data = await fetch('/api/admin/stats').then(r => r.json());
+        document.getElementById('stat-utilisateurs').textContent = data.utilisateurs;
+        document.getElementById('stat-produits').textContent = data.produits;
+        document.getElementById('stat-commandes').textContent = data.commandes;
+      } catch {}
+    }
+
+    // ===== MODAL HELPERS =====
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function setModalError(id, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.classList.add('show');
+    }
+
+    function clearModalError(id) {
+      document.getElementById(id).classList.remove('show');
+    }
+
+    // ===== UTILISATEURS =====
+    let utilisateurs = [];
+
+    async function loadUtilisateurs() {
+      try {
+        utilisateurs = await fetch('/api/admin/utilisateurs').then(r => r.json());
+        renderUtilisateurs();
+      } catch {}
+    }
+
+    function renderUtilisateurs() {
+      const tbody = document.getElementById('tbody-utilisateurs');
+      if (!utilisateurs.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="no-data">Aucun utilisateur trouvé</td></tr>';
+        return;
+      }
+      tbody.innerHTML = utilisateurs.map(u => `
+        <tr>
+          <td>${u.id}</td>
+          <td>${[u.prenom, u.nom].filter(Boolean).join(' ') || '–'}</td>
+          <td>${u.email}</td>
+          <td><span class="badge badge-${u.role === 'admin' ? 'admin' : 'user'}">${u.role === 'admin' ? 'Admin' : 'Utilisateur'}</span></td>
+          <td>${new Date(u.created_at).toLocaleDateString('fr-FR')}</td>
+          <td class="table-actions">
+            <button class="btn-edit" onclick="editUser(${u.id})">
+              <i class="fa-solid fa-pen"></i> Modifier
+            </button>
+            <button class="btn-delete" onclick="deleteUser(${u.id}, '${u.email.replace(/'/g, "\\'")}')">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openModalUser() {
+      document.getElementById('modal-user-title').textContent = 'Ajouter un utilisateur';
+      document.getElementById('user-id').value = '';
+      document.getElementById('user-prenom').value = '';
+      document.getElementById('user-nom').value = '';
+      document.getElementById('user-email').value = '';
+      document.getElementById('user-mdp').value = '';
+      document.getElementById('user-mdp').required = true;
+      document.getElementById('mdp-label').textContent = 'Mot de passe *';
+      document.getElementById('user-role').value = 'user';
+      clearModalError('error-user');
+      openModal('modal-user-overlay');
+    }
+
+    function editUser(id) {
+      const u = utilisateurs.find(u => u.id === id);
+      if (!u) return;
+      document.getElementById('modal-user-title').textContent = 'Modifier l\'utilisateur';
+      document.getElementById('user-id').value = u.id;
+      document.getElementById('user-prenom').value = u.prenom || '';
+      document.getElementById('user-nom').value = u.nom || '';
+      document.getElementById('user-email').value = u.email;
+      document.getElementById('user-mdp').value = '';
+      document.getElementById('user-mdp').required = false;
+      document.getElementById('mdp-label').textContent = 'Mot de passe (laisser vide = inchangé)';
+      document.getElementById('user-role').value = u.role;
+      clearModalError('error-user');
+      openModal('modal-user-overlay');
+    }
+
+    async function saveUser(e) {
+      e.preventDefault();
+      clearModalError('error-user');
+
+      const id = document.getElementById('user-id').value;
+      const mdp = document.getElementById('user-mdp').value;
+
+      if (!id && !mdp) {
+        setModalError('error-user', 'Le mot de passe est requis pour créer un utilisateur');
+        return;
+      }
+
+      const body = {
+        email: document.getElementById('user-email').value,
+        nom: document.getElementById('user-nom').value,
+        prenom: document.getElementById('user-prenom').value,
+        role: document.getElementById('user-role').value,
+      };
+      if (mdp) body.mot_de_passe = mdp;
+
+      try {
+        const res = await fetch(id ? `/api/admin/utilisateurs/${id}` : '/api/admin/utilisateurs', {
+          method: id ? 'PUT' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (!res.ok) { setModalError('error-user', data.error); return; }
+        closeModal('modal-user-overlay');
+        loadUtilisateurs();
+        loadStats();
+      } catch (err) {
+        setModalError('error-user', 'Erreur réseau, réessayez');
+      }
+    }
+
+    async function deleteUser(id, email) {
+      if (!confirm(`Supprimer l'utilisateur "${email}" ?\n\nCette action est irréversible.`)) return;
+      try {
+        const res = await fetch(`/api/admin/utilisateurs/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (!res.ok) { alert(data.error); return; }
+        loadUtilisateurs();
+        loadStats();
+      } catch {
+        alert('Erreur lors de la suppression');
+      }
+    }
+
+    // ===== PRODUITS =====
+    let produits = [];
+
+    async function loadProduits() {
+      try {
+        produits = await fetch('/api/admin/produits').then(r => r.json());
+        renderProduits();
+      } catch {}
+    }
+
+    function renderProduits() {
+      const tbody = document.getElementById('tbody-produits');
+      if (!produits.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="no-data">Aucun produit trouvé</td></tr>';
+        return;
+      }
+      tbody.innerHTML = produits.map(p => `
+        <tr>
+          <td>${p.id}</td>
+          <td>${p.nom}</td>
+          <td>${p.categorie ? `<span class="badge badge-info">${p.categorie}</span>` : '–'}</td>
+          <td>${parseFloat(p.prix).toFixed(2)} €</td>
+          <td>${p.stock}</td>
+          <td class="table-actions">
+            <button class="btn-edit" onclick="editProduit(${p.id})">
+              <i class="fa-solid fa-pen"></i> Modifier
+            </button>
+            <button class="btn-delete" onclick="deleteProduit(${p.id}, '${p.nom.replace(/'/g, "\\'")}')">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openModalProduit() {
+      document.getElementById('modal-produit-title').textContent = 'Ajouter un produit';
+      document.getElementById('produit-id').value = '';
+      document.getElementById('produit-nom').value = '';
+      document.getElementById('produit-description').value = '';
+      document.getElementById('produit-prix').value = '';
+      document.getElementById('produit-stock').value = '0';
+      document.getElementById('produit-categorie').value = '';
+      document.getElementById('produit-image').value = '';
+      clearModalError('error-produit');
+      openModal('modal-produit-overlay');
+    }
+
+    function editProduit(id) {
+      const p = produits.find(p => p.id === id);
+      if (!p) return;
+      document.getElementById('modal-produit-title').textContent = 'Modifier le produit';
+      document.getElementById('produit-id').value = p.id;
+      document.getElementById('produit-nom').value = p.nom;
+      document.getElementById('produit-description').value = p.description || '';
+      document.getElementById('produit-prix').value = p.prix;
+      document.getElementById('produit-stock').value = p.stock;
+      document.getElementById('produit-categorie').value = p.categorie || '';
+      document.getElementById('produit-image').value = p.image || '';
+      clearModalError('error-produit');
+      openModal('modal-produit-overlay');
+    }
+
+    async function saveProduit(e) {
+      e.preventDefault();
+      clearModalError('error-produit');
+
+      const id = document.getElementById('produit-id').value;
+      const body = {
+        nom: document.getElementById('produit-nom').value,
+        description: document.getElementById('produit-description').value,
+        prix: parseFloat(document.getElementById('produit-prix').value),
+        stock: parseInt(document.getElementById('produit-stock').value) || 0,
+        categorie: document.getElementById('produit-categorie').value,
+        image: document.getElementById('produit-image').value,
+      };
+
+      try {
+        const res = await fetch(id ? `/api/admin/produits/${id}` : '/api/admin/produits', {
+          method: id ? 'PUT' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (!res.ok) { setModalError('error-produit', data.error); return; }
+        closeModal('modal-produit-overlay');
+        loadProduits();
+        loadStats();
+      } catch {
+        setModalError('error-produit', 'Erreur réseau, réessayez');
+      }
+    }
+
+    async function deleteProduit(id, nom) {
+      if (!confirm(`Supprimer le produit "${nom}" ?\n\nCette action est irréversible.`)) return;
+      try {
+        const res = await fetch(`/api/admin/produits/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (!res.ok) { alert(data.error); return; }
+        loadProduits();
+        loadStats();
+      } catch {
+        alert('Erreur lors de la suppression');
+      }
+    }
+  </script>
+
+</body>
+</html>

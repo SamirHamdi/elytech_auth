@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/css/page_connexion.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
+  <title>Connexion - Elytech</title>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-logo">
+        <a href="/page_accueil.html">Elytech</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="auth-container">
+    <div class="auth-card">
+
+      <div class="auth-header">
+        <h1>Elytech</h1>
+        <p>Votre espace gaming</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="showTab('connexion')">Se connecter</button>
+        <button class="auth-tab" onclick="showTab('inscription')">Créer un compte</button>
+      </div>
+
+      <!-- Formulaire connexion -->
+      <form class="auth-form active" id="form-connexion" onsubmit="handleConnexion(event)">
+        <div class="auth-error" id="error-connexion"></div>
+        <div class="auth-success" id="success-connexion"></div>
+
+        <div class="form-group">
+          <label for="email-connexion">Adresse email</label>
+          <input type="email" id="email-connexion" placeholder="votre@email.com" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="mdp-connexion">Mot de passe</label>
+          <input type="password" id="mdp-connexion" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-submit" id="btn-connexion">
+          <i class="fa-solid fa-right-to-bracket"></i>&nbsp; Se connecter
+        </button>
+      </form>
+
+      <!-- Formulaire inscription -->
+      <form class="auth-form" id="form-inscription" onsubmit="handleInscription(event)">
+        <div class="auth-error" id="error-inscription"></div>
+        <div class="auth-success" id="success-inscription"></div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prenom-inscription">Prénom</label>
+            <input type="text" id="prenom-inscription" placeholder="Prénom" autocomplete="given-name">
+          </div>
+          <div class="form-group">
+            <label for="nom-inscription">Nom</label>
+            <input type="text" id="nom-inscription" placeholder="Nom" autocomplete="family-name">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email-inscription">Adresse email</label>
+          <input type="email" id="email-inscription" placeholder="votre@email.com" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="mdp-inscription">Mot de passe</label>
+          <input type="password" id="mdp-inscription" placeholder="••••••••" required autocomplete="new-password">
+          <p class="password-hint">Minimum 6 caractères</p>
+        </div>
+        <button type="submit" class="btn-submit" id="btn-inscription">
+          <i class="fa-solid fa-user-plus"></i>&nbsp; Créer mon compte
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <script>
+    // Redirect if already logged in
+    fetch('/api/auth/moi').then(r => r.ok ? r.json() : null).then(user => {
+      if (user) window.location.href = user.role === 'admin' ? '/page_admin.html' : '/page_accueil.html';
+    }).catch(() => {});
+
+    // Show tab by URL hash
+    const hash = location.hash;
+    if (hash === '#inscription') showTab('inscription');
+
+    function showTab(tab) {
+      const tabs = document.querySelectorAll('.auth-tab');
+      tabs[0].classList.toggle('active', tab === 'connexion');
+      tabs[1].classList.toggle('active', tab === 'inscription');
+      document.getElementById('form-connexion').classList.toggle('active', tab === 'connexion');
+      document.getElementById('form-inscription').classList.toggle('active', tab === 'inscription');
+    }
+
+    function showError(id, msg) {
+      const el = document.getElementById('error-' + id);
+      el.textContent = msg;
+      el.classList.add('show');
+    }
+
+    function showSuccess(id, msg) {
+      const el = document.getElementById('success-' + id);
+      el.textContent = msg;
+      el.classList.add('show');
+    }
+
+    function clearMessages(id) {
+      document.getElementById('error-' + id).classList.remove('show');
+      document.getElementById('success-' + id).classList.remove('show');
+    }
+
+    async function handleConnexion(e) {
+      e.preventDefault();
+      clearMessages('connexion');
+      const btn = document.getElementById('btn-connexion');
+      btn.disabled = true;
+      btn.textContent = 'Connexion en cours...';
+
+      try {
+        const res = await fetch('/api/auth/connexion', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('email-connexion').value,
+            mot_de_passe: document.getElementById('mdp-connexion').value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+
+        showSuccess('connexion', 'Connexion réussie ! Redirection...');
+        const redirect = new URLSearchParams(location.search).get('redirect') || '/page_accueil.html';
+        setTimeout(() => {
+          window.location.href = data.user.role === 'admin' ? '/page_admin.html' : redirect;
+        }, 800);
+      } catch (err) {
+        showError('connexion', err.message);
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i>&nbsp; Se connecter';
+      }
+    }
+
+    async function handleInscription(e) {
+      e.preventDefault();
+      clearMessages('inscription');
+      const btn = document.getElementById('btn-inscription');
+      btn.disabled = true;
+      btn.textContent = 'Création du compte...';
+
+      try {
+        const res = await fetch('/api/auth/inscription', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('email-inscription').value,
+            mot_de_passe: document.getElementById('mdp-inscription').value,
+            nom: document.getElementById('nom-inscription').value,
+            prenom: document.getElementById('prenom-inscription').value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+
+        showSuccess('inscription', 'Compte créé avec succès ! Redirection...');
+        setTimeout(() => window.location.href = '/page_accueil.html', 1200);
+      } catch (err) {
+        showError('inscription', err.message);
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-user-plus"></i>&nbsp; Créer mon compte';
+      }
+    }
+  </script>
+
+</body>
+</html>

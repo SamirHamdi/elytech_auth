@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/page_profil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
+    <title>Mon Profil - Elytech</title>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <a href="page_accueil.html">Elytech</a>
+            </div>
+            <div>
+                <form action="" method="get">
+                    <div class="search-bar-nav">
+                        <input type="text" placeholder="Rechercher">
+                        <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+                </form>
+            </div>
+            <div class="navbar-icons">
+                <a href="page_profil.html" class="nav-icon active">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px">
+                        <path d="M200-246q54-53 125.5-83.5T480-360q83 0 154.5 30.5T760-246v-514H200v514Zm280-194q58 0 99-41t41-99q0-58-41-99t-99-41q-58 0-99 41t-41 99q0 58 41 99t99 41ZM200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm69-80h422q-44-39-99.5-59.5T480-280q-56 0-112.5 20.5T269-200Zm211-320q-25 0-42.5-17.5T420-580q0-25 17.5-42.5T480-640q25 0 42.5 17.5T540-580q0 25 17.5 42.5T480-520Zm0 17Z"/>
+                    </svg>
+                </a>
+                <a href="page_contact.html" class="nav-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+                <a href="page_panier.html" class="nav-icon">🛒</a>
+                <button onclick="elytechLogout()" class="nav-icon" style="background:none;border:none;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;transition:background .3s" title="Déconnexion">
+                    <i class="fa-solid fa-right-from-bracket" style="color:white;font-size:1.1rem"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section Profil -->
+    <section class="profile-section">
+        <div class="profile-container">
+            <!-- En-tête du profil -->
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <img src="/images/femme.jpg" alt="Avatar">
+                    <button class="edit-avatar-btn">
+                        <i class="fa-solid fa-camera"></i>
+                    </button>
+                </div>
+                <div class="profile-info">
+                    <h1 id="profile-fullname">Chargement...</h1>
+                    <p class="profile-bio" id="profile-email" style="font-size:0.9rem;opacity:0.8"></p>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <span class="stat-number">24</span>
+                            <span class="stat-label">Achats</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">156</span>
+                            <span class="stat-label">Favoris</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">42</span>
+                            <span class="stat-label">Abonnés</span>
+                        </div>
+                    </div>
+                    <button class="edit-profile-btn">
+                        <i class="fa-solid fa-pen"></i> Modifier le profil
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation du profil -->
+            <nav class="profile-nav">
+                <ul>
+                    <li><a href="#mes-recettes" class="tab-link">Mes achats</a></li>
+                    <li><a href="#favoris" class="tab-link">Favoris</a></li>
+                    <li><a href="#historique" class="tab-link">Historique</a></li>
+                    <li><a href="#parametres" class="tab-link">Paramètres</a></li>
+                </ul>
+            </nav>
+
+            <!-- Contenu du profil avec système d'onglets -->
+            <div class="profile-content">
+                
+                <!-- Onglet 1: Mes Recettes -->
+                <section id="mes-recettes" class="tab-content">
+                    <h2>Mes achats</h2>
+                    <div class="recipes-grid">
+                        <article class="recipe-card">
+                            <img src="./images pc/pc fixe/pc achat.jpg" alt="PC Gamer Arcadia">
+                            <div class="recipe-info">
+                                <h3>PC Gamer Arcadia</h3>
+                                <div class="recipe-meta">
+                                    <span><i class="fa-solid fa-euro-sign"></i> 1799€</span>
+                                    <span><i class="fa-solid fa-user-group"></i> 1 unité</span>
+                                    <span><i class="fa-solid fa-star"></i> 4.8</span>
+                                </div>
+                                <p class="recipe-desc">AMD Radeon RX 9060 XT 16 Go, AMD Ryzen 5 7500X3D, 32 Go DDR5, SSD NVMe 1 To, Win11 version d'essai.</p>
+                                <div class="recipe-actions">
+                                    <button class="action-btn"><i class="fa-solid fa-edit"></i> Modifier</button>
+                                    <button class="action-btn delete"><i class="fa-solid fa-trash"></i> Supprimer</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="recipe-card">
+                            <img src="./images pc/Composant/ventirad.jpg" alt="Ventirad">
+                            <div class="recipe-info">
+                                <h3>Ventirad Deepcool AG400 ARGB V2+ kryonaut</h3>
+                                <div class="recipe-meta">
+                                    <span><i class="fa-solid fa-euro-sign"></i> 115€</span>
+                                    <span><i class="fa-solid fa-user-group"></i> 1 unité</span>
+                                    <span><i class="fa-solid fa-star"></i> 4.5</span>
+                                </div>
+                                <p class="recipe-desc">Ventirad Deepcool AG400 ARGB V2+ kryonaut Extreme, 120mm, 120W, RGB.</p>
+                                <div class="recipe-actions">
+                                    <button class="action-btn"><i class="fa-solid fa-edit"></i> Modifier</button>
+                                    <button class="action-btn delete"><i class="fa-solid fa-trash"></i> Supprimer</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="recipe-card">
+                            <img src="./images pc/Composant/clavier.jpg" alt="Clavier mécanique">
+                            <div class="recipe-info">
+                                <h3>Clavier gaming filaire TKL Keys Hydrogen The G-Lab</h3>
+                                <div class="recipe-meta">
+                                    <span><i class="fa-solid fa-euro-sign"></i> 89€</span>
+                                    <span><i class="fa-solid fa-user-group"></i> 1 unité</span>
+                                    <span><i class="fa-solid fa-star"></i> 4.9</span>
+                                </div>
+                                <p class="recipe-desc">Clavier gaming filaire TKL Keys Hydrogen The G-Lab, 87 touches, avec switch Cherry MX Red.</p>
+                                <div class="recipe-actions">
+                                    <button class="action-btn"><i class="fa-solid fa-edit"></i> Modifier</button>
+                                    <button class="action-btn delete"><i class="fa-solid fa-trash"></i> Supprimer</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <div class="add-recipe-card">
+                            <a href="#">
+                                <div class="add-recipe-content">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <h3>Ajouter un produit</h3>
+                                    <p>Partagez votre expérience</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Onglet 2: Favoris -->
+                <section id="favoris" class="tab-content">
+                    <h2>Mes Recettes Favorites</h2>
+                    <div class="recipes-grid">
+                        <article class="recipe-card">
+                            <img src="./images pc/pc fixe/pc3-removebg-preview.png" alt="Butter Chicken">
+                            <div class="recipe-info">
+                                <h3>PC Gamer RTX 5060 Aquarium 3.0</h3>
+                                <div class="recipe-meta">
+                                    <span><i class="fa-solid fa-euro-sign"></i> 1199€</span>
+                                    <span><i class="fa-solid fa-user-group"></i> 1 unité</span>
+                                    <span><i class="fa-solid fa-star"></i> 4.9</span>
+                                </div>
+                                <p class="recipe-desc">NVIDIA GeForce RTX 5060 Ti 8 Go, AMD Ryzen 7 5700X, 16 Go DDR4, SSD NVMe 1 To, Win11 version d'essai.</p>
+                                <div class="recipe-actions">
+                                    <button class="action-btn"><i class="fa-solid fa-heart"></i> Retirer</button>
+                                    <button class="action-btn"><i class="fa-solid fa-eye"></i> Voir</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="recipe-card">
+                            <img src="./images pc/pc portable/pc_portables-removebg-preview.png" alt="Pc portable">
+                            <div class="recipe-info">
+                                <h3>Asus ROG Strix G16 G614FP-S5008W</h3>
+                                <div class="recipe-meta">
+                                    <span><i class="fa-solid fa-euro-sign"></i> 1499€</span>
+                                    <span><i class="fa-solid fa-user-group"></i> 1 unité</span>
+                                    <span><i class="fa-solid fa-star"></i> 4.7</span>
+                                </div>
+                                <p class="recipe-desc">PC portable gamer 16", AMD Ryzen 9 9955HX, RTX 5070, RAM 32 Go, SSD 1 To, dalle IPS WQXGA 240 Hz, Windows 11, AZERTY.</p>
+                                <div class="recipe-actions">
+                                    <button class="action-btn"><i class="fa-solid fa-heart"></i> Retirer</button>
+                                    <button class="action-btn"><i class="fa-solid fa-eye"></i> Voir</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="recipe-card">
+                            <img src="./images pc/Tablette/tablette4.jpg" alt="Rfissa au poulet">
+                            <div class="recipe-info">
+                                <h3>Samsung Galaxy Tab S11 SM-X730N - 256 Go - 12 Go</h3>
+                                <div class="recipe-meta">
+                                    <span><i class="fa-solid fa-euro-sign"></i> 499€</span>
+                                    <span><i class="fa-solid fa-user-group"></i> 1 unité</span>
+                                    <span><i class="fa-solid fa-star"></i> 4.8</span>
+                                </div>
+                                <p class="recipe-desc">Mediatek Dimensity 9400 (MT6991), 11", 256 Go, Wi-Fi, Android 16, Gris.</p>
+                                <div class="recipe-actions">
+                                    <button class="action-btn"><i class="fa-solid fa-heart"></i> Retirer</button>
+                                    <button class="action-btn"><i class="fa-solid fa-eye"></i> Voir</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Onglet 3: Historique -->
+                <section id="historique" class="tab-content">
+                    <h2>Historique de Consultation</h2>
+                    <div class="history-list">
+                        <div class="history-item">
+                            <img src="./images pc/Composant/owc.jpg" alt="Bœuf Bourguignon">
+                            <div class="history-info">
+                                <h3>OWC Hub Thunderbolt 5</h3>
+                                <p>Consulté il y a 2 jours</p>
+                                <span class="history-time"><i class="fa-solid fa-euro"></i> 166€</span>
+                            </div>
+                        </div>
+                        <div class="history-item">
+                            <img src="./images pc/pc fixe/écran.jpg" alt="Pâtes Carbonara">
+                            <div class="history-info">
+                                <h3>Acer Vero B277UGbmiiprzx</h3>
+                                <p>Consulté il y a 1 semaine</p>
+                                <span class="history-time"><i class="fa-solid fa-euro"></i> 250€</span>
+                            </div>
+                        </div>
+                        <div class="history-item">
+                            <img src="./images pc/Composant/ram.jpg" alt="Blanquette de veau">
+                            <div class="history-info">
+                                <h3>Samsung 990 PRO - 1 To</h3>
+                                <p>Consulté il y a 2 semaines</p>
+                                <span class="history-time"><i class="fa-solid fa-euro"></i> 219€</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Onglet 4: Paramètres -->
+                <section id="parametres" class="tab-content">
+                    <h2>Paramètres du Compte</h2>
+                    <form class="settings-form">
+                        <div class="form-section">
+                            <h3>Informations Personnelles</h3>
+                            <div class="form-group">
+                                <label for="nom">Nom</label>
+                                <input type="text" id="nom" placeholder="Nom">
+                            </div>
+                            <div class="form-group">
+                                <label for="prenom">Prénom</label>
+                                <input type="text" id="prenom" placeholder="Prénom">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" placeholder="email@exemple.com" readonly style="background:#f5f5f5;cursor:not-allowed">
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Préférences</h3>
+                            <div class="form-group checkbox-group">
+                                <input type="checkbox" id="newsletter" checked>
+                                <label for="newsletter">Recevoir la newsletter</label>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <input type="checkbox" id="notifications" checked>
+                                <label for="notifications">Notifications par email</label>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="save-btn">
+                                <i class="fa-solid fa-save"></i> Enregistrer les modifications
+                            </button>
+                        </div>
+                    </form>
+                </section>
+                
+            </div>
+        </div>
+    </section>
+
+    <script src="/js/auth.js"></script>
+    <script>
+      // Auth guard + load profile data
+      window.addEventListener('authReady', function(e) {
+        const user = e.detail;
+        if (!user) {
+          window.location.href = '/page_connexion.html?redirect=page_profil.html';
+          return;
+        }
+        const fullname = [user.prenom, user.nom].filter(Boolean).join(' ') || user.email;
+        document.getElementById('profile-fullname').textContent = fullname;
+        document.getElementById('profile-email').textContent = user.email;
+        document.getElementById('nom').value = user.nom || '';
+        document.getElementById('prenom').value = user.prenom || '';
+        document.getElementById('email').value = user.email || '';
+      });
+
+      // Save profile changes
+      document.querySelector('.settings-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btn = this.querySelector('.save-btn');
+        btn.disabled = true;
+        btn.textContent = 'Enregistrement...';
+        try {
+          const res = await fetch('/api/auth/moi');
+          alert('Fonctionnalité de mise à jour disponible bientôt !');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-save"></i> Enregistrer les modifications';
+        }
+      });
+    </script>
+
+    <!-- Footer -->
+    <footer class="footer-main">
+        <div class="footer-container">
+            <!-- Colonne 1: A propos -->
+            <div class="footer-column">
+                <h3>Cooking 4 Noob</h3>
+                <p>Des recettes simples et délicieuses pour tous les niveaux. Découvrez des plats du monde entier, faciles à réaliser chez vous.</p>
+            </div>
+
+            <!-- Colonne 2: Navigation -->
+            <div class="footer-column">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="page_accueil.html">Accueil</a></li>
+                    <li><a href="page_panier.html">Mon panier</a></li>
+                    <li><a href="#">Catégories</a></li>
+                    <li><a href="page_profil.html">Mon Profil</a></li>
+                </ul>
+            </div>
+
+            <!-- Colonne 3: A propos -->
+            <div class="footer-column">
+                <h4>À Propos</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Qui sommes-nous</a></li>
+                    <li><a href="page_contact.html">Nous contacter</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Conditions d'utilisation</a></li>
+                    <li><a href="#">Politique de confidentialité</a></li>
+                </ul>
+            </div>
+
+            <!-- Colonne 4: Newsletter -->
+            <div class="footer-column">
+                <h4>Inscrivez-vous à notre newsletter</h4>
+                <p>Recevez nos meilleures recettes et astuces culinaires chaque semaine directement dans votre boîte mail.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Entrez votre email..." required>
+                    <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="footer-bottom">
+            <p>© 2024, Tous droits réservés - Cooking 4 Noob</p>
+        </div>
+    </footer>
+</body>
+</html>

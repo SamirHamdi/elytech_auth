@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/page_confirmation.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
+    <title>Commande confirmée - Elytech</title>
+</head>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+    <div class="navbar-container">
+        <div class="navbar-logo">
+            <a href="page_accueil.html">Elytech</a>
+        </div>
+        <div>
+            <form action="" method="get">
+                <div class="search-bar-nav">
+                    <input type="text" placeholder="Rechercher">
+                    <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </form>
+        </div>
+        <div class="navbar-icons">
+            <!-- Icône Contact -->
+            <a href="page_contact.html" class="nav-icon">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
+            
+            <a href="page_profil.html" class="nav-icon-">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="white">
+                    <path d="M200-246q54-53 125.5-83.5T480-360q83 0 154.5 30.5T760-246v-514H200v514Zm280-194q58 0 99-41t41-99q0-58-41-99t-99-41q-58 0-99 41t-41 99q0 58 41 99t99 41ZM200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm69-80h422q-44-39-99.5-59.5T480-280q-56 0-112.5 20.5T269-200Zm211-320q-25 0-42.5-17.5T420-580q0-25 17.5-42.5T480-640q25 0 42.5 17.5T540-580q0 25 17.5 42.5T480-520Zm0 17Z"/>
+                </svg>
+            </a>
+            <a href="page_panier.html" class="nav-icon">🛒 </a>
+        </div>
+    </div>
+</nav>
+
+    <!-- Barre de progression -->
+    <div class="progress-bar">
+        <div class="progress-inner">
+            <div class="step done">
+                <div class="step-circle"><i class="fa-solid fa-check"></i></div>
+                <span class="step-label">Panier</span>
+            </div>
+            <div class="step-connector done"></div>
+            <div class="step done">
+                <div class="step-circle"><i class="fa-solid fa-check"></i></div>
+                <span class="step-label">Livraison</span>
+            </div>
+            <div class="step-connector done"></div>
+            <div class="step done">
+                <div class="step-circle"><i class="fa-solid fa-check"></i></div>
+                <span class="step-label">Paiement</span>
+            </div>
+            <div class="step-connector done"></div>
+            <div class="step active">
+                <div class="step-circle"><i class="fa-solid fa-flag"></i></div>
+                <span class="step-label">Confirmation</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenu principal -->
+    <main class="main">
+
+        <!-- Hero -->
+        <div class="confirm-hero">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="checkmark-wrap">
+                <div class="checkmark-circle">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+            </div>
+            <h1>Commande confirmée !</h1>
+            <p>Merci pour votre achat. Votre commande a bien été reçue et est en cours de traitement.</p>
+            <span class="order-number">✦ Commande #ELY-2025-48291</span>
+        </div>
+
+        <!-- Grille principale -->
+        <div class="grid-layout">
+
+            <!-- Colonne gauche -->
+            <div class="left-col" style="display:flex;flex-direction:column;gap:24px;">
+
+                <!-- Récapitulatif produits -->
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        Récapitulatif de la commande
+                    </div>
+
+                    <div class="order-item">
+                        <div class="item-img">
+                            <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=200&q=80"
+                                alt="iPad Pro">
+                        </div>
+                        <div class="item-details">
+                            <div class="item-name">iPad Pro 12,9"</div>
+                            <div class="item-sub">256 Go · Wi-Fi · Gris sidéral</div>
+                        </div>
+                        <span class="item-qty">x1</span>
+                        <span class="item-price">1 199 €</span>
+                    </div>
+
+                    <div class="order-item">
+                        <div class="item-img">
+                            <img src="https://images.unsplash.com/photo-1589739900243-4b52cd9b104e?w=200&q=80"
+                                alt="Samsung Galaxy Tab">
+                        </div>
+                        <div class="item-details">
+                            <div class="item-name">Samsung Galaxy Tab S9</div>
+                            <div class="item-sub">128 Go · Wi-Fi + 5G · Beige</div>
+                        </div>
+                        <span class="item-qty">x1</span>
+                        <span class="item-price">799 €</span>
+                    </div>
+
+                    <div class="order-item">
+                        <div class="item-img">
+                            <img src="images pc/Composant/clavier2.jpg">
+                        </div>
+                        <div class="item-details">
+                            <div class="item-name">Asus TUF K3 Gen II - Hatsune Miku Edition</div>
+                            <div class="item-sub">Compatible iPad Pro · AZERTY</div>
+                        </div>
+                        <span class="item-qty">x1</span>
+                        <span class="item-price">349 €</span>
+                    </div>
+
+                    <div class="totals">
+                        <div class="total-row"><span>Sous-total</span><span>2 347 €</span></div>
+                        <div class="total-row"><span>Livraison</span><span style="color:var(--success);">Gratuite</span>
+                        </div>
+                        <div class="total-row"><span>Code promo <em style="font-size:0.8em">(ELYTECH10)</em></span><span
+                                class="discount">− 234 €</span></div>
+                        <div class="total-row final"><span>Total payé</span><span>2 113 €</span></div>
+                    </div>
+                </div>
+
+                <!-- Infos livraison -->
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Adresse de livraison
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-block">
+                            <div class="info-block-label">Destinataire</div>
+                            <div class="info-block-value">
+                                <strong>Jean Dupont</strong>
+                                12 Rue de la Paix<br>
+                                75001 Paris<br>
+                                France
+                            </div>
+                        </div>
+                        <div class="info-block">
+                            <div class="info-block-label">Contact</div>
+                            <div class="info-block-value">
+                                <strong>jean.dupont@email.com</strong>
+                                +33 6 12 34 56 78
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suivi livraison -->
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fa-solid fa-truck"></i>
+                        Suivi de livraison
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item done">
+                            <div class="tl-dot"><i class="fa-solid fa-check"></i></div>
+                            <div class="tl-content">
+                                <div class="tl-title">Commande confirmée</div>
+                                <div class="tl-date">Aujourd'hui · 14h32</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item active">
+                            <div class="tl-dot"><i class="fa-solid fa-box"></i></div>
+                            <div class="tl-content">
+                                <div class="tl-title">Préparation en cours</div>
+                                <div class="tl-date">Estimé : dans 2h</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item pending">
+                            <div class="tl-dot"><i class="fa-solid fa-warehouse"></i></div>
+                            <div class="tl-content">
+                                <div class="tl-title">Expédié depuis l'entrepôt</div>
+                                <div class="tl-date">Estimé : demain matin</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item pending">
+                            <div class="tl-dot"><i class="fa-solid fa-house"></i></div>
+                            <div class="tl-content">
+                                <div class="tl-title">Livraison à domicile</div>
+                                <div class="tl-date">Estimé : dans 24h</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Colonne droite -->
+            <div class="right-col">
+
+                <!-- Paiement -->
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fa-solid fa-credit-card"></i>
+                        Paiement
+                    </div>
+                    <div class="payment-method">
+                        <div class="payment-icon"><i class="fa-brands fa-cc-visa"></i></div>
+                        <div class="payment-text">
+                            <strong>Visa •••• 4291</strong>
+                            <span>Débitée le 02/03/2025</span>
+                        </div>
+                        <i class="fa-solid fa-check" style="color:var(--success);margin-left:auto;"></i>
+                    </div>
+                    <div class="totals" style="margin-top:0;">
+                        <div class="total-row final" style="border-top-color:var(--border);margin-top:0;">
+                            <span>Montant débité</span><span>2 113 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notification email -->
+                <div class="email-notice">
+                    <i class="fa-solid fa-envelope-circle-check"></i>
+                    <p>Un email de confirmation a été envoyé à <strong>jean.dupont@email.com</strong> avec tous les
+                        détails de votre commande.</p>
+                </div>
+
+                <!-- Actions -->
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fa-solid fa-ellipsis"></i>
+                        Actions
+                    </div>
+                    <div class="actions">
+                        <a href="#" class="btn btn-main">
+                            <i class="fa-solid fa-truck"></i>
+                            Suivre ma commande
+                        </a>
+                        <a href="#" class="btn btn-accent">
+                            <i class="fa-solid fa-file-invoice"></i>
+                            Télécharger la facture
+                        </a>
+                        <a href="page_accueil.html" class="btn btn-outline">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            Retour à la boutique
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Besoin d'aide -->
+                <div class="card" style="background:var(--light);border-style:dashed;">
+                    <div class="card-title" style="margin-bottom:12px;">
+                        <i class="fa-solid fa-headset"></i>
+                        Besoin d'aide ?
+                    </div>
+                    <p style="font-size:0.85rem;color:var(--muted);line-height:1.6;margin-bottom:14px;">
+                        Notre équipe est disponible 7j/7 de 9h à 21h pour répondre à vos questions.
+                    </p>
+                    <a href="page_contact.html" class="btn btn-outline" style="width:100%;">
+                        <i class="fa-solid fa-envelope"></i>
+                        Nous contacter
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-main">
+        <div class="footer-container">
+            <!-- Colonne 1: A propos -->
+            <div class="footer-column">
+                <h3>Elytech</h3>
+                <p>PC Gaming,tablette et composants -- la tech de qualité, accessible à tous les budgets. </p>
+            </div>
+
+            <!-- Colonne 2: Navigation -->
+            <div class="footer-column">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="page_accueil.html">Recherche</a></li> <!-- Changé de # à page_accueil.html -->
+                    <li><a href="page_panier.html">Mon panier</a></li> <!-- Déjà correct -->
+                    <li><a href="#categories">Catégories</a></li> <!-- Ancre vers section catégories -->
+                    <li><a href="#moment">Produits du moment</a></li> <!-- Ancre vers section produit du moment -->
+                </ul>
+            </div>
+
+            <!-- Colonne 3: A propos -->
+            <div class="footer-column">
+                <h4>À Propos</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">Qui sommes-nous</a></li> <!-- Ancre à définir -->
+                    <li><a href="page_contact.html">Nous contacter</a></li> <!-- Déjà correct -->
+                    <li><a href="#faq">FAQ</a></li> <!-- Ancre à définir -->
+                    <li><a href="#terms">Conditions d'utilisation</a></li> <!-- Ancre à définir -->
+                    <li><a href="#privacy">Politique de confidentialité</a></li> <!-- Ancre à définir -->
+                </ul>
+            </div>
+
+            <!-- Colonne 4: Newsletter -->
+            <div class="footer-column">
+                <h4>Inscrivez-vous à notre newsletter</h4>
+                <p>Recevez nos meilleures produits et offres chaque semaine directement dans votre boîte mail.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Entrez votre email..." required>
+                    <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="footer-bottom">
+            <p>© 2024, Tous droits réservés - Elytech</p>
+        </div>
+    </footer>
+
+    <script src="/js/auth.js"></script>
+</body>
+
+</html>

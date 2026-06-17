@@ -1,0 +1,361 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/page_accueil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kadwa:wght@400;700&display=swap" rel="stylesheet">
+    <title>Accueil</title>
+</head>
+<body>
+<!--Navbar-->
+<!-- Dans page_accueil.html -->
+<nav class="navbar">
+    <div class="navbar-container">
+        <div class="navbar-logo">
+            <a href="page_accueil.html">Elytech</a>
+        </div>
+        <div>
+            <form action="" method="get">
+                <div class="search-bar-nav">
+                    <input type="text" placeholder="Rechercher">
+                    <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </form>
+        </div>
+        <div class="navbar-icons">
+            <!-- Icône Contact -->
+            <a href="page_contact.html" class="nav-icon">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
+            
+            <a href="page_profil.html" class="nav-icon-">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="white">
+                    <path d="M200-246q54-53 125.5-83.5T480-360q83 0 154.5 30.5T760-246v-514H200v514Zm280-194q58 0 99-41t41-99q0-58-41-99t-99-41q-58 0-99 41t-41 99q0 58 41 99t99 41ZM200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm69-80h422q-44-39-99.5-59.5T480-280q-56 0-112.5 20.5T269-200Zm211-320q-25 0-42.5-17.5T420-580q0-25 17.5-42.5T480-640q25 0 42.5 17.5T540-580q0 25 17.5 42.5T480-520Zm0 17Z"/>
+                </svg>
+            </a>
+            <a href="page_panier.html" class="nav-icon">🛒 </a>
+        </div>
+    </div>
+</nav>
+
+  <!--Section hero-->
+
+    <section class="hero">
+        <div class="hero-container">
+            <!-- Carrousel -->
+            <div class="carousel">
+                <button class="carousel-btn prev" onclick="moveSlide(-1)">&#8249;</button>
+                <div class="carousel-track-wrapper">
+                    <div class="carousel-track" id="carouselTrack">
+                        <!-- Slide 1 -->
+                        <div class="slide slide-1">
+                            <div class="slide-content">
+                                <span class="slide-tag">🔥 Offre limitée</span>
+                                <h2>PC Gaming RTX 4090</h2>
+                                <p>Dominez chaque partie avec la carte graphique la plus puissante du marché.</p>
+                                <div class="slide-price"><span class="old-price">2 499 €</span><span class="new-price">1 999 €</span></div>
+                                <a href="#" class="slide-btn">Voir l'offre</a>
+                            </div>
+                            <div class="slide-visual">🖥️</div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="slide slide-2">
+                            <div class="slide-content">
+                                <span class="slide-tag">⚡ Nouveau</span>
+                                <h2>PC Portable Gaming 144Hz</h2>
+                                <p>Gaming haute performance où que vous soyez. Écran 144Hz, RTX 4070.</p>
+                                <div class="slide-price"><span class="old-price">1 299 €</span><span class="new-price">999 €</span></div>
+                                <a href="#" class="slide-btn">Voir l'offre</a>
+                            </div>
+                            <div class="slide-visual">💻</div>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="slide slide-3">
+                            <div class="slide-content">
+                                <span class="slide-tag">🎮 Pack Gaming</span>
+                                <h2>Bundle Clavier + Souris</h2>
+                                <p>Clavier mécanique RGB + souris 25 600 DPI. Le combo parfait pour les pros.</p>
+                                <div class="slide-price"><span class="old-price">180 €</span><span class="new-price">119 €</span></div>
+                                <a href="#" class="slide-btn">Voir l'offre</a>
+                            </div>
+                            <div class="slide-visual">⌨️</div>
+                        </div>
+                        <!-- Slide 4 -->
+                        <div class="slide slide-4">
+                            <div class="slide-content">
+                                <span class="slide-tag">💾 Composants</span>
+                                <h2>RAM DDR5 32 Go</h2>
+                                <p>Boostez vos performances. Compatible Intel & AMD. Livraison gratuite.</p>
+                                <div class="slide-price"><span class="old-price">220 €</span><span class="new-price">149 €</span></div>
+                                <a href="#" class="slide-btn">Voir l'offre</a>
+                            </div>
+                            <div class="slide-visual">🔧</div>
+                        </div>
+                        <!-- Slide 5 -->
+                        <div class="slide slide-5">
+                            <div class="slide-content">
+                                <span class="slide-tag">🖥️ Écran</span>
+                                <h2>Moniteur 4K 240Hz</h2>
+                                <p>Vivez le jeu comme jamais. Ultra-wide 34", temps de réponse 1ms.</p>
+                                <div class="slide-price"><span class="old-price">799 €</span><span class="new-price">599 €</span></div>
+                                <a href="#" class="slide-btn">Voir l'offre</a>
+                            </div>
+                            <div class="slide-visual">🖥️</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-btn next" onclick="moveSlide(1)">&#8250;</button>
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+            <div class="hero-content">
+                <h3> Le meilleur de la technologie pour vous</h3>
+                <p>Retrouvez les meilleurs composants et pc recommandés par nos experts à moindre prix ! </p>
+                <button class="btn">Voir Tout</button>
+            </div>
+        </div>
+    </section>
+
+    <!--Catégories-->
+    <section class="grid-categories">
+         <h2 class="section-title">LES CATEGORIES</h2>
+          <!-- CARTE FEATURED 1 : Pc portable -->
+        <div class="featured-card1">
+            <div class="featured-content">
+                <h3 class="featured-title">Ordinateur portable</h3>
+                <a href="page-Ordinateur-portable.html" class="featured-btn">Voir tout</a>
+            </div>
+        </div>
+         <!-- CARTE FEATURED 2 : Ordinateur fixe -->
+        <div class="featured-card2">
+            <div class="featured-content">
+                <h3 class="featured-title">Ordinateur fixe</h3>
+                <a href="page_categorie.html" class="featured-btn">Voir tout</a>
+            </div>
+        </div>
+         <!-- CARTE FEATURED 3 : Tablette -->
+        <div class="featured-card3">
+            <div class="featured-content">
+                <img src="/images pc/Tablette/tablette_no_bg-removebg-preview.png" alt="Tablette">
+                <h3 class="featured-title">Tablette</h3>
+                <a href="page_Tablette.html" class="featured-btn">Voir tout</a>
+            </div>
+        </div>
+         <!-- CARTE FEATURED 4 : Composants -->
+        <div class="featured-card4">
+            <div class="featured-content">
+                <h3 class="featured-title">Composants</h3>
+                <a href="page-Composant.html" class="featured-btn">Voir tout</a>
+            </div>
+        </div>
+    </section>
+
+    <!--Les recommandations-->
+
+<section class="reco-grid">
+    <h2 class="section-title2">LES RECOMMANDATIONS</h2>
+
+    <article class="item-card">
+        <button class="favorite-btn">
+            <i class="fa-regular fa-heart"></i>
+        </button>
+        <img src="/images pc/pc portable/pc_portable_no_bg.png" alt="Ordinateur portable">
+        <div class="item-info">
+            <h4 class="item-title">Ordinateur portable</h4>
+            <div class="item-rating">★★★★★</div>
+            <p class="item-price">450 €</p>
+        </div>
+    </article>
+
+    <article class="item-card">
+        <button class="favorite-btn">
+            <i class="fa-regular fa-heart"></i>
+        </button>
+        <img src="/images pc/pc fixe/pc2-removebg-preview.png" alt="Ordinateur fixe">
+        <div class="item-info">
+            <h4 class="item-title">Ordinateur fixe</h4>
+            <div class="item-rating">★★★★☆</div>
+            <p class="item-price">750 €</p>
+        </div>
+    </article>
+
+    <article class="item-card">
+        <button class="favorite-btn">
+            <i class="fa-regular fa-heart"></i>
+        </button>
+        <img src="/images pc/Tablette/tab1-removebg-preview.png" alt="Tablette">
+        <div class="item-info">
+            <h4 class="item-title">Tablette</h4>
+            <div class="item-rating">★★★★★</div>
+            <p class="item-price">300 €</p>
+        </div>
+    </article>
+
+    <article class="item-card">
+        <button class="favorite-btn">
+            <i class="fa-regular fa-heart"></i>
+        </button>
+        <img src="/images pc/Composant/carte_mere_no_bg.png" alt="Composant">
+        <div class="item-info">
+            <h4 class="item-title">Composants</h4>
+            <div class="item-rating">★★★★☆</div>
+            <p class="item-price">500 €</p>
+        </div>
+    </article>
+</section>
+
+<!--Section Hero 2-->
+<section class="hero2">
+    <div class="hero-container2">
+        <h2 class="section-title3">LES PRODUITS DU MOMENT</h2>
+
+        <article class="item-card">
+            <button class="favorite-btn">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+            <a href="page_produit.html" class="recette-card">
+            <img src="/images pc/pc portable/pc_portables-removebg-preview.png" alt="Ordinateur portable">
+            <div class="item-info">
+                <h4 class="item-title">Ordinateur portable</h4>
+                <div class="item-rating">★★★★★</div>
+                <p class="item-price">450 €</p>
+            </div>
+            </a>
+        </article>
+
+        <article class="item-card">
+            <button class="favorite-btn">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+            <img src="/images pc/pc fixe/gaming_pc_no_bg.png" alt="Ordinateur fixe gaming">
+            <div class="item-info">
+                <h4 class="item-title">Ordinateur fixe gaming</h4>
+                <div class="item-rating">★★★★☆</div>
+                <p class="item-price">1200 €</p>
+            </div>
+        </article>
+
+        <article class="item-card">
+            <button class="favorite-btn">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+            <img src="/images pc/pc portable/pc_gaming-removebg-preview.png" alt="Ordinateur portable gaming2">
+            <div class="item-info">
+                <h4 class="item-title">Ordinateur portable gaming</h4>
+                <div class="item-rating">★★★★★</div>
+                <p class="item-price">850 €</p>
+            </div>
+        </article>
+
+        <article class="item-card">
+            <button class="favorite-btn">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+            <img src="/images pc/Composant/carte_mere_no_bg.png" alt="Carte mère PC">
+            <div class="item-info">
+                <h4 class="item-title">Carte mère PC</h4>
+                <div class="item-rating">★★★★★</div>
+                <p class="item-price">200 €</p>
+            </div>
+        </article>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer-main">
+    <div class="footer-container">
+        <!-- Colonne 1: A propos -->
+        <div class="footer-column">
+            <h3>Elytech</h3>
+            <p>PC Gaming,tablette et composants -- la tech de qualité, accessible à tous les budgets. </p>
+        </div>
+
+        <!-- Colonne 2: Navigation -->
+        <div class="footer-column">
+            <h4>Navigation</h4>
+            <ul class="footer-links">
+                <li><a href="page_accueil.html">Recherche</a></li>  <!-- Changé de # à page_accueil.html -->
+                <li><a href="page_panier.html">Mon panier</a></li>  <!-- Déjà correct -->
+                <li><a href="#categories">Catégories</a></li>  <!-- Ancre vers section catégories -->
+                <li><a href="#moment">Produits du moment</a></li>  <!-- Ancre vers section produit du moment -->
+            </ul>
+        </div>
+
+        <!-- Colonne 3: A propos -->
+        <div class="footer-column">
+            <h4>À Propos</h4>
+            <ul class="footer-links">
+                <li><a href="#about">Qui sommes-nous</a></li>  <!-- Ancre à définir -->
+                <li><a href="page_contact.html">Nous contacter</a></li>  <!-- Déjà correct -->
+                <li><a href="#faq">FAQ</a></li>  <!-- Ancre à définir -->
+                <li><a href="#terms">Conditions d'utilisation</a></li>  <!-- Ancre à définir -->
+                <li><a href="#privacy">Politique de confidentialité</a></li>  <!-- Ancre à définir -->
+            </ul>
+        </div>
+
+        <!-- Colonne 4: Newsletter -->
+        <div class="footer-column">
+            <h4>Inscrivez-vous à notre newsletter</h4>
+            <p>Recevez nos meilleures produits et offres chaque semaine directement dans votre boîte mail.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Entrez votre email..." required>
+                <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="footer-bottom">
+        <p>© 2024, Tous droits réservés - Elytech</p>
+    </div>
+</footer>
+
+<script>
+    let currentSlide = 0;
+    const wrapper = document.getElementById('carouselWrapper');
+    const track = document.getElementById('carouselTrack');
+    const slides = track.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('carouselDots');
+    let autoplayInterval;
+
+    // Créer les points de navigation
+    slides.forEach((_, i) => {
+        const dot = document.createElement('span');
+        dot.classList.add('dot');
+        if (i === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => { goToSlide(i); resetAutoplay(); });
+        dotsContainer.appendChild(dot);
+    });
+
+    function goToSlide(index) {
+        currentSlide = (index + slides.length) % slides.length;
+        const slideWidth = slides[0].offsetWidth;
+        track.style.transform = `translateX(-${currentSlide * slideWidth}px)`;
+        document.querySelectorAll('.dot').forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentSlide);
+        });
+    }
+
+    function moveSlide(direction) {
+        goToSlide(currentSlide + direction);
+        resetAutoplay();
+    }
+
+    function startAutoplay() {
+        autoplayInterval = setInterval(() => goToSlide(currentSlide + 1), 3500);
+    }
+
+    function resetAutoplay() {
+        clearInterval(autoplayInterval);
+        startAutoplay();
+    }
+
+    window.addEventListener('resize', () => goToSlide(currentSlide));
+
+    startAutoplay();
+</script>
+    <script src="/js/auth.js"></script>
+</body>
+</html>
