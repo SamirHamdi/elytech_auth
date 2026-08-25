@@ -1,4 +1,5 @@
 const express = require('express');
+const rateLimit = require('express-rate-limit');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { db } = require('../database/db');
@@ -6,7 +7,15 @@ const { requireAuth, JWT_SECRET } = require('../middleware/auth');
 
 const router = express.Router();
 
-router.post('/inscription', (req, res) => {
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Trop de tentatives, veuillez réessayer dans 15 minutes' }
+});
+
+router.post('/inscription', authLimiter, (req, res) => {
   const { email, mot_de_passe, nom, prenom } = req.body;
 
   if (!email || !mot_de_passe)
@@ -37,7 +46,7 @@ router.post('/inscription', (req, res) => {
   });
 });
 
-router.post('/connexion', (req, res) => {
+router.post('/connexion', authLimiter, (req, res) => {
   const { email, mot_de_passe } = req.body;
 
   if (!email || !mot_de_passe)

@@ -73,6 +73,10 @@
           <input type="password" id="mdp-inscription" placeholder="••••••••" required autocomplete="new-password">
           <p class="password-hint">Minimum 6 caractères</p>
         </div>
+        <div class="form-group">
+          <label for="mdp-confirmation">Confirmer le mot de passe</label>
+          <input type="password" id="mdp-confirmation" placeholder="••••••••" required autocomplete="new-password">
+        </div>
         <button type="submit" class="btn-submit" id="btn-inscription">
           <i class="fa-solid fa-user-plus"></i>&nbsp; Créer mon compte
         </button>
@@ -150,6 +154,14 @@
     async function handleInscription(e) {
       e.preventDefault();
       clearMessages('inscription');
+
+      const motDePasse = document.getElementById('mdp-inscription').value;
+      const confirmation = document.getElementById('mdp-confirmation').value;
+      if (motDePasse !== confirmation) {
+        showError('inscription', 'Les mots de passe ne correspondent pas');
+        return;
+      }
+
       const btn = document.getElementById('btn-inscription');
       btn.disabled = true;
       btn.textContent = 'Création du compte...';
@@ -160,7 +172,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             email: document.getElementById('email-inscription').value,
-            mot_de_passe: document.getElementById('mdp-inscription').value,
+            mot_de_passe: motDePasse,
             nom: document.getElementById('nom-inscription').value,
             prenom: document.getElementById('prenom-inscription').value
           })
