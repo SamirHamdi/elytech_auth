@@ -45,6 +45,14 @@ function initDB() {
     console.log('Compte admin créé → email: admin@elytech.com | mot de passe: Admin123!');
   }
 
+  const testUser = db.prepare('SELECT id FROM utilisateurs WHERE email = ?').get('user@elytech.com');
+  if (!testUser) {
+    const hash = bcrypt.hashSync('User1234!', 10);
+    db.prepare('INSERT INTO utilisateurs (email, mot_de_passe, nom, prenom, role) VALUES (?, ?, ?, ?, ?)')
+      .run('user@elytech.com', hash, 'Test', 'Utilisateur', 'user');
+    console.log('Compte utilisateur créé → email: user@elytech.com | mot de passe: User1234!');
+  }
+
   const produitCount = db.prepare('SELECT COUNT(*) as count FROM produits').get();
   if (produitCount.count === 0) {
     const insert = db.prepare(
